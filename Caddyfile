@@ -1,0 +1,8 @@
+# Caddy 自动签发 HTTPS 证书，最省事的方案
+luck.example.com {
+    root * /srv/luck-sign
+    encode gzip
+    file_server
+    header Cache-Control "public, max-age=300"
+    header /index.html Cache-Control "no-cache"
+}

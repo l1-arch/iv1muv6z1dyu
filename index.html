@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 羊年好运签 · 随机抽一支</title>
+<meta name="description" content="随机抽取一支 2027 羊年好运签，生成新中式好运签分享海报。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="bg-lattice"></div>
+  <div class="bg-clouds" id="bgClouds"></div>
+  <div class="bg-sparkles" id="bgSparks"></div>
+  <div class="bg-vignette"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">羊</span>
+      <div class="brand-txt">
+        <b>2027 羊年好运签</b>
+        <small>摇一摇签筒 · 抽一支只属于你的好签</small>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+    <img class="brand-sig" data-sig alt="Evija 签名">
+  </header>
+
+  <main class="main">
+    <section class="stage-col">
+      <div class="stage-deco">
+        <div class="stage-plaque"><i></i><span>抽签处</span><i></i></div>
+        <div class="stage-frame">
+          <svg class="corner tl" viewBox="0 0 110 110"><path d="M4,4 H102" /><path d="M4,4 V102" /><path d="M20,20 C48,20 52,48 31,52 C18,55 14,40 25,38" /><circle cx="37" cy="22" r="4.6" /></svg>
+          <svg class="corner tr" viewBox="0 0 110 110"><path d="M4,4 H102" /><path d="M4,4 V102" /><path d="M20,20 C48,20 52,48 31,52 C18,55 14,40 25,38" /><circle cx="37" cy="22" r="4.6" /></svg>
+          <svg class="corner bl" viewBox="0 0 110 110"><path d="M4,4 H102" /><path d="M4,4 V102" /><path d="M20,20 C48,20 52,48 31,52 C18,55 14,40 25,38" /><circle cx="37" cy="22" r="4.6" /></svg>
+          <svg class="corner br" viewBox="0 0 110 110"><path d="M4,4 H102" /><path d="M4,4 V102" /><path d="M20,20 C48,20 52,48 31,52 C18,55 14,40 25,38" /><circle cx="37" cy="22" r="4.6" /></svg>
+
+          <div class="stage" id="stage">
+            <div class="tube-scene" id="tubeScene"></div>
+            <div class="poster-slot" id="posterSlot" aria-live="polite"></div>
+            <canvas class="fx" id="fx"></canvas>
+          </div>
+        </div>
+        <div class="stage-hint"><i></i><span>点击签筒摇一支 · 每支都是为你现抽的</span><i></i></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="drawBtn"><span>摇一摇 · 抽一支好运签</span></button>
+        <div class="actions-row">
+          <button class="btn btn-gold" id="saveBtn" hidden>保存海报</button>
+          <button class="btn btn-ghost" id="againBtn" hidden>再抽一次</button>
+        </div>
+      </div>
+      <p class="tip" id="tip">共 336 种好签组合 · 每支签都是为你现抽的</p>
+    </section>
+
+    <aside class="panel">
+      <div class="card card-empty" id="emptyCard">
+        <span class="stamp-ghost">签</span>
+        <h2>还没开签</h2>
+        <p>摇一摇签筒，抽一支只属于你的 2027 好运签。<br>主题、小羊的动作、吉祥语和祝福语，都是此刻现抽的。</p>
+        <div class="stats">
+          <span><b>336</b>种好签组合</span>
+          <span><b>14</b>个祝福主题</span>
+          <span><b>42</b>句四字吉祥语</span>
+          <span><b>56</b>句新年祝福</span>
+        </div>
+      </div>
+
+      <div class="card card-result" id="resultCard" hidden>
+        <span class="stamp" id="gradeStamp">上上签</span>
+        <div class="tagrow">
+          <span class="tag" id="themeTag">桃花运</span>
+          <span class="char-tag" id="charName">喜羊羊</span>
+          <span class="nick-tag" id="nickTag" hidden>致 小明</span>
+          <span class="theme-name" id="themeName">桃花开好</span>
+        </div>
+        <p class="word" id="wordLine">好事将近</p>
+        <div class="rule"><i></i><span></span><i></i></div>
+        <p class="wish" id="wishLine"></p>
+        <div class="card-foot">2027 丁未羊年 · 好运签</div>
+      </div>
+
+      <div class="card ask-card">
+        <h3>你想我怎么称呼您？</h3>
+        <p class="ask-hint">写下您的称呼，海报上会多贴一张专属的 To 签</p>
+        <label class="ask-field">
+          <span>To</span>
+          <input id="nickInput" type="text" maxlength="10" placeholder="小明 / 亲爱的 / 老板" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+
+      <div class="card ledger">
+        <div class="ledger-head">
+          <h3>签谱 · 主题图鉴</h3>
+          <span class="counter"><b id="ledgerCount">0</b> / 14 已收集</span>
+        </div>
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="chips" id="chips"><p class="empty">还没有签，去摇一支吧。</p></div>
+      </div>
+
+      <div class="card howto">
+        <h3>怎么玩</h3>
+        <ol class="steps">
+          <li><b>壹</b><span>摇一摇签筒<br>竹签自己会跳出来</span></li>
+          <li><b>贰</b><span>翻面看签级<br>上上签还是大吉签</span></li>
+          <li><b>叁</b><span>保存海报<br>发到群里换好运</span></li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <img class="foot-sig" data-sig alt="Evija 签名">
+    <span class="foot-line">丁未羊年 · 万事胜意 · 愿你所求皆如愿</span>
+  </footer>
+</div>
+
+<script src="assets/js/fonts.js"></script>
+<script src="assets/js/signature.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/sheep.js"></script>
+<script src="assets/js/poster.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
