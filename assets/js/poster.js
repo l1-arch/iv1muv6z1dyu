@@ -229,8 +229,8 @@ const ART = (function () {
 
   function scatter(uid, p, theme, rand, layer) {
     const spots = layer === 'back'
-      ? [[112, 352, .64], [978, 320, .56], [86, 700, .66], [1000, 668, .60], [74, 1128, .60], [1006, 1096, .64], [152, 1630, .64], [942, 1650, .58]]
-      : [[244, 330, .50], [846, 344, .48], [172, 1776, .54], [788, 1796, .52], [162, 900, .48], [920, 872, .50], [886, 1412, .50], [198, 1418, .48]];
+      ? [[112, 352, .64], [978, 320, .56], [86, 700, .66], [1000, 668, .60], [74, 1128, .60], [1006, 1096, .64], [152, 1630, .64], [958, 1230, .54]]
+      : [[244, 330, .50], [846, 344, .48], [172, 1776, .54], [162, 900, .48], [920, 872, .50], [886, 1400, .50], [198, 1418, .48]];
     let s = '<g>';
     spots.forEach(function (sp, i) {
       const kinds = theme.orn;
@@ -283,7 +283,7 @@ const ART = (function () {
       '<g transform="translate(116,246) scale(0.8)">' + SHEEP.cloudPath('#FFE3B4', 0.8) + '</g>' +
       '<g transform="translate(968,212) scale(-0.68,0.68)">' + SHEEP.cloudPath('#FFE3B4', 0.75) + '</g>' +
       '<g transform="translate(92,1566) scale(0.85)">' + SHEEP.cloudPath('#FFD79A', 0.5) + '</g>' +
-      '<g transform="translate(988,1520) scale(-1,1)">' + SHEEP.cloudPath('#FFE3B4', 0.62) + '</g>' +
+      '<g transform="translate(996,1420) scale(-0.9,0.9)">' + SHEEP.cloudPath('#FFE3B4', 0.55) + '</g>' +
       '<g transform="translate(150,1240) scale(0.6)">' + SHEEP.cloudPath('#FFD79A', 0.42) + '</g>' +
       '<g transform="translate(944,1246) scale(-0.62,0.62)">' + SHEEP.cloudPath('#FFD79A', 0.42) + '</g>' +
       '</g>';
